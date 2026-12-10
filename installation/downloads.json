@@ -1,0 +1,87 @@
+{
+  "uv_version": "0.13.12",
+  "uv": {
+    "uv-aarch64-apple-darwin.tar.gz": {
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-aarch64-apple-darwin.tar.gz",
+      "sha256": "d905e1a64548255c3ed1235fc933e5f7d0d5b7351d2b458c715d47577fe1412c"
+    },
+    "uv-x86_64-apple-darwin.tar.gz": {
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-x86_64-apple-darwin.tar.gz",
+      "sha256": "ed4e96c5b2c69dc1d3f0866ad5e3b659eeb6bd3e0f2dcf60b7c7d8fa39e77e72"
+    },
+    "uv-x86_64-unknown-linux-gnu.tar.gz": {
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "0bc2e0afabc7791518b20545e54bc5dec8c401b4063ce4b5060133a73210f8ee"
+    },
+    "uv-aarch64-unknown-linux-gnu.tar.gz": {
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "33566e9a9736a658745e843cae59e9d749c46b370ec1a96394a1bbae4cfc64bc"
+    },
+    "uv-x86_64-pc-windows-msvc.zip": {
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-x86_64-pc-windows-msvc.zip",
+      "sha256": "12c4aa5774d2924cbc8b9b7a6b351951f9dfc5d7f11995742ed558434114bd1d"
+    }
+  },
+  "processing_version": "4.3.3",
+  "processing": {
+    "processing-4.3.3-linux-arm32.tgz": {
+      "url": "https://github.com/processing/processing4/releases/download/processing-1296-4.3.3/processing-4.3.3-linux-arm32.tgz",
+      "size": 216974908
+    },
+    "processing-4.3.3-linux-arm64.tgz": {
+      "url": "https://github.com/processing/processing4/releases/download/processing-1296-4.3.3/processing-4.3.3-linux-arm64.tgz",
+      "size": 217852680,
+      "sha256": "21037638d02649dd9e6150f882c1d8a16d963e0539cd5b493cf24ee331332e03"
+    },
+    "processing-4.3.3-linux-x64.tgz": {
+      "url": "https://github.com/processing/processing4/releases/download/processing-1296-4.3.3/processing-4.3.3-linux-x64.tgz",
+      "size": 230296693,
+      "sha256": "7c5625f45c8cbdd5d6ed231a510f09015f0b913a0976ebae951083ef2ee175a4"
+    },
+    "processing-4.3.3-macos-aarch64.zip": {
+      "url": "https://github.com/processing/processing4/releases/download/processing-1296-4.3.3/processing-4.3.3-macos-aarch64.zip",
+      "size": 205839676
+    },
+    "processing-4.3.3-macos-x64.zip": {
+      "url": "https://github.com/processing/processing4/releases/download/processing-1296-4.3.3/processing-4.3.3-macos-x64.zip",
+      "size": 224027253
+    },
+    "processing-4.3.3-windows-x64.zip": {
+      "url": "https://github.com/processing/processing4/releases/download/processing-1296-4.3.3/processing-4.3.3-windows-x64.zip",
+      "size": 224596464,
+      "sha256": "9c5ecee3d85c3f86533b79ffcaa3434daccb2c33f580e60782f6ce019ffa8ccb"
+    }
+  },
+  "jdk17": {
+    "linux-aarch64": {
+      "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz",
+      "sha256": "1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58",
+      "size": 192348076,
+      "name": "OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz"
+    },
+    "linux-x64": {
+      "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+      "sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4",
+      "size": 193630735,
+      "name": "OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz"
+    },
+    "windows-x64": {
+      "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip",
+      "sha256": "eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87",
+      "size": 191150540,
+      "name": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip"
+    },
+    "mac-aarch64": {
+      "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.tar.gz",
+      "sha256": "2a88ccb044a8fb00957be93245da6357c11b55717511509d147cbcc5d93b2109",
+      "size": 186220273,
+      "name": "OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.tar.gz"
+    },
+    "mac-x64": {
+      "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_mac_hotspot_17.0.21.1_2.tar.gz",
+      "sha256": "63a1469b52a8063a9f70e539f815093f3a33ef71e6f901b5f43545dbe4e72858",
+      "size": 180911434,
+      "name": "OpenJDK17U-jdk_x64_mac_hotspot_17.0.21.1_2.tar.gz"
+    }
+  }
+}

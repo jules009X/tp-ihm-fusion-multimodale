@@ -1,0 +1,118 @@
+ETAPE 3.3 — point d'entrée actuel : ../lancer.command (voix Faster-Whisper par defaut).
+Windows : ../lancer.bat. Lire INTEGRATION_VOCALE.md pour les dependances et les tests.
+--simule conserve VocalSimulator ; --apple lance le secours Apple Speech sur Mac.
+Les indications ci-dessous decrivent le fonctionnement et l'ancien lancement.
+
+ETAPE 3 — voix reelle : ./multimodal/lancer.command --vocal
+Mode simule conserve : ./multimodal/lancer.command --simule (defaut sans argument).
+Voir VOIX.txt pour les autorisations Speech/micro et les tests a la voix.
+TTSAgent est actif dans les deux modes. Le mode reel remplace seulement le
+simulateur par SpeechAgent ; les regles de fusion restent celles decrites ci-dessous.
+
+TP IHM 3-5 — moteur de fusion multimodale finalise
+
+LANCEMENT MAC
+Depuis le dossier TP_IHM : ./multimodal/lancer.command
+Ou double-cliquer sur multimodal/lancer.command.
+Processing 4.3.3 et son Java 17 sont reutilises. Pas de dependance a installer.
+En mode simule, le lanceur compile les quatre sketches dans un dossier temporaire, ouvre les
+fenetres et conserve leurs journaux. Laisser le Terminal ouvert. Ctrl+C arrete
+les quatre agents. Fermer les anciennes instances avant de relancer.
+Le recepteur ivy-test peut rester ouvert : il sert seulement d'observateur.
+Il ne remplace ni Fusion ni Palette.
+
+LANCEMENT MANUEL / WINDOWS
+Ouvrir dans Processing, en mode Java, puis executer une seule fois chacun :
+Palette/Palette.pde
+Fusion/Fusion.pde
+VocalSimulator/VocalSimulator.pde
+OneDollarIvyMultimodal/OneDollarIvyMultimodal.pde
+Tous utilisent 239.255.0.1:2010 et le JAR fourni dans code/.
+Sur Windows ces memes sketches sont prevus ; validation Windows non effectuee.
+Ne pas lancer aussi le OneDollarIvy original : ils ont le meme nom sur Ivy.
+
+CREATION
+Creer (simulateur) + triangle dessine en un, deux ou trois traits dans le reconnaisseur N,
+puis Entree -> triangle reconnu. Valider execute immediatement, sinon attendre
+six secondes sans nouvel apport. Par defaut : BLUE, origine (400,300).
+Couleur vocale : Creer, Rouge, triangle gestuel, Valider.
+Position vocale : Creer, Triangle (simulateur), Ici, clic palette, Valider.
+Copie couleur : Creer, Triangle, De cette couleur, clic sur un objet isole, Valider.
+Copie couleur ET position : Creer, Triangle, De cette couleur, Ici, puis DEUX
+clics : premier sur l'objet de reference, second a la position voulue. Valider.
+Ordre inverse : Ici puis De cette couleur -> premier clic destination, second couleur.
+Les deux clics doivent etre distincts, meme si les coordonnees sont identiques.
+
+DEPLACEMENT
+Deplacer, Cet objet, Ici ; cliquer l'objet source, puis la destination ; Valider.
+Variante gestuelle : Cet objet, Ici, cliquer source puis destination, dessiner la
+fleche deplacer (un trait continu, segment + pointe V en deux traits, ou segment + deux branches en trois traits), Entree,
+puis Valider. L'identifiant, la forme et la couleur de l'objet sont conserves.
+Une forme peut remplacer Cet objet : Deplacer, Rectangle, clic source, Ici,
+clic destination, Valider. Les mots de couleur filtrent la selection.
+Si deux objets se superposent : Deplacer, Cet objet, Ici, clic source puis
+destination. Si Fusion indique source ambigue, dire Rouge/Vert/Bleu ou une forme
+pour filtrer les candidats, puis Valider. Aucun objet n'est choisi arbitrairement.
+Si les candidats restent identiques, redire Cet objet et cliquer une zone non ambigue.
+
+TEMPS ET ANNULATION
+Une designation attend son clic pendant cinq secondes ; un clic peut aussi
+preceder sa designation de cinq secondes au plus. Si plusieurs roles attendent,
+les clics sont attribues dans l'ordre d'annonce des roles. Un clic ne sert qu'une fois.
+Une fois attribue, le clic reste acquis pour la commande. Si un role expire sans
+clic, le redire avant de continuer. Un clic dans le vide consomme le role mais ne
+selectionne aucun objet ; redire Cet objet / De cette couleur pour recliquer.
+Une commande incomplete ou ambigue reste disponible trente secondes sans apport.
+Une commande prete s'execute apres six secondes inactives. Pour eviter cette
+execution pendant que vous reflechissez, Annuler avant l'echeance.
+Annuler vide toute la commande non envoyee. Valider en IDLE laisse intact le
+message du dernier succes. Une commande envoyee n'est pas annulable.
+Les constantes sont reglables au debut de Fusion/Fusion.pde.
+
+GESTES ET RECONNAISSEUR — ETAPE 2.5
+En N, cercle/carre/losange peuvent etre dessines en 1, 2, 3 ou 4 traits ;
+triangle en 1, 2 ou 3 traits ; fleche en 1, 2 ou 3 traits (configurations testees).
+Chaque relachement termine seulement le trait courant ; Entree valide le geste.
+Pour la fleche en trois traits : dessiner le segment, puis chacune des deux
+branches de la pointe independamment. L'ordre et le sens des traits sont libres
+pour les articulations couvertes par les exemples du dictionnaire.
+Strokes reste le nombre de traits reellement acquis, pas celui du modele.
+Des exemples geometriques supplementaires sont charges depuis StrokeExamples.pde
+pour les segmentations qui etaient mal reconnues ; H/N restent inchanges.
+Deux exemples internes de rejet NONE evitent les faux positifs mesures Z/etoile.
+Leur apparition dans T ne correspond pas a une commande de fusion.
+L'import I recharge aussi ces variantes ; E conserve le format JSON existant.
+Le meme nom d'un modele appris reste protege contre les doublons : les exemples
+supplementaires sont generes dans le code, pas crees par duplication de noms JSON.
+Les exemples humains et leurs fichiers originaux ne sont ni remplaces ni modifies.
+Les traces inconnues ne sont pas toutes detectables par ce classifieur de formes.
+Pour les traces testees, Z/etoile/ligne sont rejetes ; H/N/croix/X sont reconnus
+sous leurs noms et ignores par Fusion. Verifier le nom affiche avant Valider.
+Les coupures en d'autres endroits, les deformes fortes et les debuts au milieu
+d'un segment peuvent encore demander d'autres exemples appris.
+En R, le $1 conserve son fonctionnement et son unique trait.
+
+LIMITES
+La voix reelle et la synthese sont disponibles en etape 3 (voir VOIX.txt).
+Le mode simule emet toujours de vrais messages sra5 sans utiliser le microphone.
+Windows et le reseau entre ordinateurs restent a valider. Sur Mac le lanceur
+compile avec Processing 4.3.3/Java 17 deja installes.
+Les coordonnees sont l'origine professeur : centre du cercle, sommet du triangle
+et du losange, coin du rectangle. Une forme peut deborder pres d'un bord.
+La palette ne persiste pas ses objets : un redemarrage rend le canevas vide.
+Le cache de Request assure une execution unique durant la vie de la palette,
+pas apres redemarrage. Une attente de resultat expire apres cinq secondes ;
+l'execution est alors inconnue et n'est jamais retransmise automatiquement.
+Les Hits de selection sont un instantane du clic. Pas de gestion multiutilisateur :
+si les objets ont change entre-temps, redesigner plutot que reutiliser ce clic.
+Une couleur de reference avec plusieurs objets superposes reste ambigue :
+cliquer un objet isole ou remplacer par une couleur vocale explicite.
+Une meme couleur/type ne peut pas distinguer des objets parfaitement identiques
+superposes : un autre pointage est necessaire, aucun choix arbitraire.
+
+DOCUMENTS
+SPECIFICATION.txt : contrats, grammaires, FSM, matrice et temps, conformes au code.
+TESTS_ETAPE2.txt : validation de la fusion precedente.
+TESTS_ETAPE2_5.txt : nombres de traits, confusions avant/apres et integration.
+TP_IHM_multimodal_avant_etape2_5.zip : sauvegarde avant cette amelioration.
+TP_IHM_multimodal_etape1_reference.zip : sauvegarde recuperable du premier prototype.

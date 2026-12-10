@@ -1,0 +1,173 @@
+TP IHM 3-5 — moteur de fusion finalise (etape 2)
+
+REFERENCES
+https://github.com/truillet/upssitech/blob/master/SRI/5A/IHM/README.md
+https://github.com/truillet/upssitech/blob/master/SRI/5A/IHM/TP/lab3-5_fusion.md
+https://github.com/truillet/upssitech/blob/master/SRI/5A/IHM/TP/lab0_ivy.md
+https://github.com/truillet/upssitech/blob/master/SRI/5A/IHM/TP/lab1_vocal.md
+https://github.com/truillet/ivy/blob/master/agents/doc_sra5.md
+https://github.com/truillet/ivy/blob/master/agents/doc_ppilot5.md
+https://github.com/truillet/upssitech/blob/master/SRI/5A/IHM/TP/Code/Palette.zip
+Architecture de la figure 1 : gestes/parole/pointage -> Fusion -> Palette.
+Le chronogramme fig3 illustre les informations separees dans le temps.
+
+AGENTS
+OneDollarIvyMultimodal : copie du reconnaisseur final ; bus OneDollarIvy.
+Palette : classes geometriques du professeur, pointage et execution des requetes.
+Fusion : memorisation, associations temporelles et decision, sans acces direct aux objets.
+VocalSimulator : simulateur de parole, vrais messages sra5 via Ivy.
+SpeechAgent : application native Swift, Speech fr-FR local et AVAudioEngine,
+passerelle Java Ivy externe via deux FIFO locaux. TTSAgent : Java + say Thomas.
+Le mode --vocal remplace VocalSimulator par SpeechAgent ; --simule conserve ce dernier.
+Les deux modes utilisent TTSAgent. Voir VOIX.txt pour les autorisations et limites.
+Les receptions reseau sont mises en file et traitees dans draw(), sur le thread Processing.
+
+GRAMMAIRES
+Gestes : circle/cercle -> CIRCLE ; carre -> RECTANGLE ; triangle -> TRIANGLE ;
+losange -> DIAMOND ; deplacer -> MOVE. En mode N, un a quatre traits acceptes,
+independamment du nombre de traits du modele. Strokes indique l'acquisition reelle.
+L'option officielle REQUIRE_SAME_STROKES est desactivee uniquement dans la copie.
+Les references originales et le JSON personnel ne changent pas. StrokeExamples.pde
+ajoute en memoire des articulations des MEMES classes : cercle 2/3/4 traits,
+carre 3, triangle 2, losange 3, deplacer 3, avec les permutations $N habituelles.
+Ce sont des exemples geometriques, pas humains. Ils sont reconstruits au demarrage
+et apres import sans accumulation ; aucun changement de normalisation/comparaison.
+Une classe interne NONE (Z/etoile) rejette deux faux positifs mesures apres retrait
+du filtre. Si elle gagne, le resultat est NONE/0 et aucun message n'est envoye.
+Cette protection n'est pas un detecteur universel de tout geste inconnu.
+H/N/croix/X sont ignores par Fusion ; le seuil reste strictement >0.70.
+Avec autorisation explicite, seul le filtre Strokes de Fusion est adapte :
+NDollarIvy accepte 1..4 traits, au lieu du nombre fixe par nom. Le reste de la
+fusion est inchange. OneDollarIvy ($1) accepte toujours uniquement circle/cercle.
+
+Parole : creer/creer un -> CREATE ; deplacer/deplacer ce -> MOVE ; cercle ->
+CIRCLE ; rectangle/carre -> RECTANGLE ; triangle -> TRIANGLE ; losange -> DIAMOND ;
+rouge/vert/bleu -> RED/GREEN/BLUE ; ici -> HERE ; cet objet/cette forme/cetobjet
+-> THIS_OBJECT ; de cette couleur -> THIS_COLOR ; valider/annuler -> VALIDATE/CANCEL.
+Parsed peut contenir plusieurs concepts, traites dans l'ordre avant evaluation.
+Nombres quotes/non quotes, point/virgule acceptes. NP positif dedoublonne par
+connexion ; NP=0 autorise les repetitions. Num_A non nul ignore. Confiance vocale >=0.70.
+sra5 Text/Event ne fournissent aucune semantique de commande.
+
+DONNEES ET ROLES
+FusionCommand : action, actionSource ; shape, shapeSource, shapeTime ; colorName,
+colorMode (DEFAULT/LITERAL/REFERENCE), colorResolved ; x/y, lastActivity, requestId ;
+source, colorReference, destination (trois Designation) ; selected (Hit) ;
+sourceProblem et colorProblem (ambiguite/absence d'objet).
+Designation : role, modality, requested, time, order, point.
+Pointing : x,y,time,used,hits. Hit : id,type,colorName.
+Les variables de designation et d'ambiguite ne sont pas de nouveaux etats FSM.
+
+Une modalite n'est comptee que par une information semantique retenue :
+actionSource/shapeSource ; couleur vocale ou designation vocale ; clic attribue.
+Une source implicite issue d'une forme gestuelle compte comme GESTURE, pas VOICE.
+VALIDATE et CANCEL ne comptent jamais. Un clic sans role reste en cache et ne compte pas.
+
+CREATE
+Action CREATE + forme obligatoires ; couleur BLUE et origine (400,300) par defaut.
+Une couleur litterale vocale remplace un choix precedent. THIS_COLOR demande
+un clic sur un objet unique ; sa couleur devient celle de la nouvelle forme.
+Si plusieurs objets sont au clic couleur, on ne choisit pas : redire THIS_COLOR
+et cliquer un objet isole, ou donner une couleur explicite RED/GREEN/BLUE.
+HERE demande un clic destination. Couleur/localisation sont optionnelles mais,
+une fois demandees, elles doivent etre resolues. THIS_COLOR+HERE consomment deux clics.
+Aucun THIS_OBJECT ne doit rester dans une commande CREATE (ce role exige MOVE).
+Il faut au moins deux modalites semantiques. Exemple : CREATE vocal + forme geste,
+ou CREATE+forme+HERE vocaux + clic. Tout-vocal ne suffit jamais.
+
+MOVE
+L'action peut provenir de la parole MOVE ou du geste deplacer.
+Source : THIS_OBJECT, ou forme specifiee dans MOVE, demande un clic source.
+La forme peut preceder MOVE : la designation implicite utilise l'heure de cette forme.
+THIS_OBJECT explicite rearme le role source. Une forme redite rearme une source
+expiree sans clic ; si un clic source est deja acquis, elle filtre ses candidats.
+Les candidats viennent de tous les Hits du clic ; filtre par type si precise,
+et par couleur litterale/reference si specifiee et resolue.
+Un candidat -> selected ; zero -> demande de precision/repointage ; plusieurs ->
+ambiguite conservee jusqu'a ajout de forme/couleur ou nouvelle designation source.
+Destination : HERE + un autre clic. Le type et la couleur ne sont pas modifies.
+La requete Move transmet l'identifiant selected.id, jamais une creation de remplacement.
+Pour etre pret : source unique, destination acquise, couleur de reference resolue
+si demandee et au moins deux modalites semantiques.
+Changer explicitement CREATE en MOVE ou l'inverse reinitialise la commande et
+les clics en cache avant de traiter la nouvelle action. Repeter la meme action ne reset pas.
+
+ASSOCIATIONS TEMPORELLES
+Constantes ajustables Fusion.pde : READY_DELAY_MS=6000 ; ASSOCIATION_MS=5000 ;
+INCOMPLETE_MS=30000 ; ACK_MS=5000. Ce sont des choix initiaux de conception.
+Horodatage local de reception ; compteur order departage les roles d'une meme phrase.
+Les clics non attribues sont conserves au maximum cinq secondes.
+Les designations en attente sont parcourues dans leur ordre d'annonce ; chacune
+consomme le premier clic encore libre dont |temps clic - temps designation| <=5s.
+Les clics peuvent donc preceder ou suivre la parole. Un clic used ne sert jamais
+pour une autre designation, meme si les roles sont dans la meme phrase.
+THIS_COLOR HERE -> premier clic couleur, second destination.
+HERE THIS_COLOR -> premier clic destination, second couleur.
+THIS_OBJECT HERE -> premier clic source, second destination.
+Un clic attribue reste acquis pour la commande, meme apres cinq secondes.
+Une designation non satisfaite apres cinq secondes reste obligatoire mais doit
+etre redite pour etre rearmee. Un clic tardif ne la satisfait pas automatiquement.
+Un role deja lie a un clic vide/ambigu exige une nouvelle designation pour recliquer ;
+les precisions de type/couleur reevalueront au contraire le meme instantane source.
+Les pointages inutilises ne prolongent pas la commande ; une information acceptee
+ou une association repousse lastActivity. Les controles ne repoussent pas ce delai.
+READY s'execute apres six secondes sans apport, ou tout de suite sur VALIDATE.
+Une commande incomplete expire apres trente secondes sans apport.
+
+FSM / MATRICE ETATS-EVENEMENTS
+Etats conserves : IDLE, COLLECTING, READY, WAIT_RESULT.
+COLLECTING inclut incomplet, monomodal et ambigu. L'interface affiche les manques.
+EVENEMENT                      IDLE                COLLECTING/READY                WAIT_RESULT
+Semantique acceptee            accumuler, evaluer  accumuler, associer, evaluer     ignorer
+Pointage                       cache/associer      cache/associer, evaluer          ignorer
+VALIDATE seul                  aucun changement    executer si pret ; sinon aide    ignorer
+CANCEL                         reset               reset                            ignorer
+TICK                           purger clics        expirer roles ; 6s READY ->      5s sans retour ->
+                                                   envoyer ; 30s incomplet ->reset  reset (inconnu)
+RESULT Request attendu         ignorer             ignorer                          feedback + reset
+RESULT autre Request           ignorer             ignorer                          ignorer
+Message inconnu/invalide       ignorer/diagnostic  ignorer/diagnostic               ignorer
+
+Evaluer -> READY si ready(), sinon COLLECTING. Envoyer -> WAIT_RESULT.
+Reset -> IDLE, nouvelle FusionCommand, vidage des clics ; pas de suppression des objets.
+Resultat OK : feedback Objet cree/deplace ; ERROR : raison. VALIDATE en IDLE
+ne remplace pas ce feedback. Une commande deja envoyee ne peut pas etre annulee.
+Apres timeout ACK : execution inconnue ; aucune retransmission automatique.
+Le dedoublonnage des NP vocaux est conserve entre les commandes.
+
+CONTRATS IVY — adresse commune 239.255.0.1:2010
+sra5 Parsed='MOVE RECTANGLE GREEN THIS_OBJECT HERE' Confidence=1.0 NP=1 Num_A=0
+OneDollarIvy Template=circle Confidence=0.92
+NDollarIvy Template=deplacer Confidence=0.99 Strokes=2
+Palette Point X=250 Y=200 Hits=id:type:couleur,id:type:couleur (ou Hits=_)
+Fusion Create Request=session_compteur Type=TRIANGLE Color=RED X=250 Y=200
+Fusion Move Request=session_compteur Object=id X=350 Y=250
+Palette Result Request=... Status=OK Object=... Type=... Color=... X=... Y=...
+Palette Result Request=... Status=ERROR Reason=INVALID_COMMAND
+Les conventions initiales suffisent : aucun message de selection supplementaire.
+La selection se calcule dans Fusion a partir des Hits (tous les objets au clic).
+Chaque Request est unique ; la palette ne traite que l'agent Fusion et memorise
+le resultat de chaque Request. Un rejeu renvoie ce resultat sans executer a nouveau.
+Les coordonnees sont celles de l'origine de la forme, comme dans le code professeur.
+Le clic n'execute aucune modification locale. La palette n'a aucun bouton.
+
+
+COMPLEMENT ETAPE 3 — RETOURS VOCAUX, SANS MODIFICATION DE LA FSM
+Fusion/Feedback.pde emet ppilot5 Say=<texte> ; cle identique dedoublonnee 6s.
+Les demandes source/couleur/destination et ambiguite sont annoncees apres mise
+à jour des informations ; un refus explicite annonce Commande incomplete.
+CANCEL annonce Commande annulee ; l'expiration et l'absence de retour palette
+annoncent un diagnostic. Le succes est emis uniquement dans le traitement du
+Palette Result du Request attendu, avant reset de la commande.
+Les retours de controle ne deviennent pas des modalites et ne repoussent pas
+lastActivity ; aucune modification des seuils ni des delais du moteur de fusion.
+Les concepts Speech sont identiques aux concepts simules ; seuls les scores
+proviennent des segments Apple et non d'une constante du simulateur.
+Les partiels ne sont pas envoyes ; un UUID de cycle ne produit qu'un message.
+TTSAgent suspend SpeechAgent avec accuse avant say, puis demande la reprise apres
+fin de restitution. Protocole prive de coordination :
+SpeechAgent Suspend Request=id / SpeechAgent Suspended Request=id
+SpeechAgent Resume Request=id / SpeechAgent Resumed Request=id
+Les messages de synthese sont compatibles ppilot5 Say et Answer=Finished/Stopped/Error.
+Le JAR Ivy 1.2.18 reste intact ; ASCII pour les feedbacks Fusion, adaptateur de
+reception UTF-8/Latin-1 dans TTSAgent. Details dans VOIX.txt.

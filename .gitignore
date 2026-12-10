@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+gestures.tmp
+tp2/models/
+tp5/dist/
+tp5/*.tmp
+.DS_Store
+.runtime/
+*.zip
+SpeechLab/.python/
+SpeechLab/.uv-cache/
+SpeechLab/models/
+multimodal/dernier-journal.txt
+multimodal/captures/
+multimodal/traces/

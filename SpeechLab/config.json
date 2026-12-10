@@ -1,0 +1,21 @@
+{
+  "model": "small",
+  "model_revision": "536b0662742c02347bc0e980a01041f333bce120",
+  "model_directory": "models/small",
+  "language": "fr",
+  "device": null,
+  "cpu_threads": 6,
+  "beam_size": 5,
+  "initial_prompt": "Palette de dessin. Créer un cercle, un carré, un triangle ou un losange. Couleurs : rouge, vert, bleu. Ici. Déplacer cet objet. Effacer ou supprimer le carré bleu. Valider. Annuler.",
+  "sample_rate": 16000,
+  "block_ms": 30,
+  "silence_seconds": 0.7,
+  "preroll_seconds": 0.3,
+  "minimum_speech_seconds": 0.09,
+  "maximum_phrase_seconds": 12,
+  "rms_threshold": 0.008,
+  "vad_threshold": 0.4,
+  "min_avg_logprob": -1.0,
+  "max_no_speech_prob": 0.6,
+  "max_compression_ratio": 2.4
+}

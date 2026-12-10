@@ -1,0 +1,127 @@
+ETAPE 3 — PAROLE ET SYNTHESE NATIVES SUR MAC
+
+LANCEMENT
+Si un ancien agent bloque le lancement : ./multimodal/arreter.command
+Cette commande arrete uniquement les agents de ce dossier, puis le lancement
+peut etre relance depuis votre propre Terminal.
+Fermer les anciennes instances, y compris SpeechAgent, puis depuis TP_IHM :
+  ./multimodal/lancer.command --vocal
+Mode historique conserve :
+  ./multimodal/lancer.command --simule
+Sans argument, le mode simule est utilise. Les deux modes demarrent TTSAgent.
+Mode vocal : Palette, Fusion, OneDollarIvyMultimodal et SpeechAgent, plus TTSAgent.
+Mode simule : Palette, Fusion, OneDollarIvyMultimodal et VocalSimulator, plus TTSAgent.
+Le lanceur refuse les doublons. Ctrl+C ferme les agents qu'il a lances.
+SpeechAgent demarre INACTIF : cliquer une seule fois Activer l'ecoute, puis
+utiliser la palette et le reconnaisseur sans revenir cliquer entre les phrases.
+Faire une courte pause entre deux paroles. Le bouton permet aussi d'arreter le micro.
+
+AUTORISATIONS MACOS
+Au premier clic Activer l'ecoute, autoriser Reconnaissance vocale puis Microphone.
+Si refuse : Reglages systeme > Confidentialite et securite > Reconnaissance
+vocale / Microphone > SpeechAgent. Relancer ensuite le mode vocal.
+Le bundle declare NSSpeechRecognitionUsageDescription et NSMicrophoneUsageDescription.
+Une recompilation du binaire signe peut demander une nouvelle autorisation.
+Le bundle est compile/signe dans /private/tmp/TP_IHM_SpeechAgent-<uid>/SpeechAgent.app.
+Ce cache stable evite les attributs File Provider de Documents qui bloquent codesign.
+Les sources restent dans SpeechAgent/. Le lanceur reutilise le binaire valide
+sans recompiler si les sources n'ont pas change ; il le reconstruit si le cache manque.
+La passerelle Ivy est un processus Java externe, relie par deux FIFO prives
+(mode 600, dossier temporaire du lanceur). L'application audio ne fait aucune
+connexion reseau : ceci evite le blocage reseau local constate pour le helper
+Java lorsqu'il etait enfant de l'application native.
+
+TECHNOLOGIE
+Speech Apple fr-FR + AVAudioEngine pour le microphone. La disponibilite et
+supportsOnDeviceRecognition ont ete verifies vrais sur ce Mac. L'application
+impose requiresOnDeviceRecognition=true ; pas de repli cloud automatique.
+Le bouton refuse de demarrer si le local n'est plus disponible ou si le micro
+n'est pas utilisable. Aucune dependance Python ni service payant ajoute.
+Un cycle de capture est termine apres une courte pause detectee ; le moteur
+attend alors le resultat FINAL et redemarre automatiquement un nouveau cycle.
+Les resultats partiels sont affiches, jamais envoyes sur Ivy.
+Chaque cycle UUID n'est emis qu'une fois ; NP augmente pour les phrases suivantes.
+Les phrases identiques dites dans deux cycles distincts restent autorisees.
+
+GRAMMAIRE
+Creer/Cree/Creez -> CREATE ; Deplacer/Deplace/Deplacez -> MOVE ;
+cercle -> CIRCLE ; rectangle/carre -> RECTANGLE ; triangle -> TRIANGLE ;
+losange -> DIAMOND ; rouge/vert/bleu -> RED/GREEN/BLUE ; ici -> HERE ;
+cet objet/cette forme -> THIS_OBJECT ; de cette couleur -> THIS_COLOR ;
+valider/valide/validez -> VALIDATE ; annuler/annule/annulez -> CANCEL.
+Articles, accents, casse et ponctuation sont geres. Les mots hors grammaire
+font rejeter la phrase entiere, plutot que produire des commandes accidentelles.
+Les concepts sont conserves dans leur ordre d'apparition. De cette couleur
+est un concept compose unique, jamais une couleur litterale.
+Exemples : Creer un cercle rouge ici ; Deplacer cet objet ici ;
+Creer un rectangle de cette couleur ; Annuler.
+
+CONFIANCE
+Apple fournit une confiance par segment de transcription. L'agent calcule une
+moyenne ponderee par la duree des segments ; ce n'est pas une probabilite de
+phrase fournie directement par Apple, ni un score invente.
+Si aucun segment exploitable n'est fourni, aucune commande n'est envoyee et
+un diagnostic est affiche. Une confiance faible/zero reste faible/zero : elle
+n'est jamais remplacee par 1. Fusion conserve son seuil vocal de 0.70.
+Le journal de SpeechAgent affiche la phrase finale, les concepts et le message.
+Exemple de structure (valeur illustrative, pas une mesure de test) :
+  sra5 Parsed='CREATE CIRCLE RED HERE' Confidence=0.92 NP=1 Num_A=0
+
+TTS ET ANTIBOUCLE
+TTSAgent reutilise ivy-java-1.2.18.jar et la commande /usr/bin/say, voix Thomas
+fr-FR effectivement installee. Seul un worker Java attend la restitution ;
+Fusion ne bloque pas. Protocole pris en charge : ppilot5 Say=texte et Command=Stop/Quit.
+Les autres commandes SAPI/SSML de ppilot5 ne sont pas implementees.
+Une phrase identique rapprochee est dedoublonnee pendant six secondes.
+Les demandes de feedback sont aussi filtrees par Fusion (cle + delai court).
+La reussite n'est annoncee qu'apres Palette Result Status=OK du bon Request.
+Les informations incompletes, designations attendues, ambiguite et annulation
+ont des retours simples, sans modifier la FSM, la multimodalite ou les delais.
+
+Avant de parler, TTSAgent emet SpeechAgent Suspend Request=<uuid>.
+L'application arrete le moteur audio, invalide le cycle de reconnaissance et
+annule sa tache AVANT de repondre SpeechAgent Suspended Request=<uuid>.
+TTS attend cet accuse si SpeechAgent est connecte. Sans accuse dans deux secondes,
+il ne prononce rien (ppilot5 Answer=Error Reason=MicrophoneNotSuspended).
+Apres la fin reelle de say, il emet ppilot5 Answer=Finished, attend 350 ms puis
+SpeechAgent Resume Request=<uuid>. L'application reprend seulement si le bouton
+d'ecoute etait actif. La suspension ne peut donc pas activer un micro arrete.
+Une ancienne reponse d'un autre UUID ne rouvre pas le micro. Un bail de 45 s
+limite le blocage si l'agent TTS disparait ; say est limite a 30 s par le worker.
+
+COMPATIBILITE DES ACCENTS IVY
+Un defaut confirme d'Ivy Java 1.2.18 utilise des indices octets comme indices
+String : un message UTF-8 accentue peut faire mourir son thread de reception.
+Le JAR du professeur n'est PAS modifie. Les feedbacks de Fusion sont envoyes
+sans accents sur le bus ; TTS restitue les accents des retours connus.
+TTSAgent est lance avec -Dfile.encoding=ISO-8859-1 pour une reception a un octet
+par caractere, puis decode le contenu UTF-8 explicitement (Latin-1 egalement accepte).
+La console et l'entree stdin de say restent en UTF-8. Les messages semantiques
+sra5 utilisent deja les concepts ASCII, donc ne rencontrent pas ce probleme.
+
+ESSAIS AVEC VOTRE VOIX
+1. Activer l'ecoute et verifier Micro autorise, Speech autorise, Ecoute active.
+2. Dire Creer, dessiner un triangle en N puis Entree ; dire Valider.
+3. Dire Creer un cercle rouge ici, cliquer la palette dans les cinq secondes ;
+   dire Valider. Sans le clic, aucune creation ne doit avoir lieu.
+4. Dire Deplacer cet objet ici, cliquer source puis destination ; dire Valider.
+5. Variante : designer source/destination avec la voix et les clics, puis
+   dessiner la fleche en N (1, 2 ou 3 traits), Entree et dire Valider.
+6. Dire Creer un rectangle de cette couleur et cliquer un objet isole ; Valider.
+7. Dire Annuler ; aucune commande precedente ne doit rester.
+8. Dire Creer un cercle rouge sans geste ni pointage puis Valider : refus monomodal.
+Pendant la parole de synthese, l'etat doit devenir suspendu puis revenir actif.
+Ne pas parler pendant cette suspension : les mots prononces sont volontairement ignores.
+La palette reste sans boutons ; les clics restent uniquement des pointages.
+
+DIAGNOSTICS / LIMITES
+Les journaux et l'etat local SpeechAgent-state.json se trouvent dans le dossier
+temporaire imprime par le lanceur. Aucun enregistrement microphone n'est sauvegarde
+par l'application ; seulement transcriptions finales et diagnostics locaux.
+La segmentation par silence peut etre affectee par un environnement bruyant.
+Les mots hors grammaire et les confiances Apple <0.70 ne declenchent rien dans Fusion.
+L'agent refuse de fonctionner en ligne si le modele local devient indisponible.
+Le mode --audio de SpeechAgent est destine aux essais enregistres : microphone
+inactif, meme grammaire et meme message sra5. Il exige l'autorisation Speech lui aussi.
+Les tests programmes, avec fichiers AIFF et avec voix humaine sont distingues
+dans TESTS_VOIX.txt. Aucun succes avec votre voix n'est presume sans validation.

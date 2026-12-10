@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>SpeechAgent</string>
+<key>CFBundleIdentifier</key><string>fr.upssitech.ihm.SpeechAgent</string>
+<key>CFBundleName</key><string>SpeechAgent</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>NSLocalNetworkUsageDescription</key><string>Échanger les commandes du TP avec les agents Ivy locaux sur 239.255.0.1:2010.</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSMicrophoneUsageDescription</key><string>Reconnaître vos commandes françaises pour le TP IHM. Le microphone ne démarre qu'après activation de l'écoute.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Transformer les commandes vocales du TP en concepts CREATE, MOVE, couleurs et désignations. Reconnaissance locale imposée.</string>
+</dict></plist>
