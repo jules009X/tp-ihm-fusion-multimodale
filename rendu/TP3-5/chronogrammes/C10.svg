@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="761.8897637795277" height="160" preserveAspectRatio="xMinYMin meet" viewBox="0 0 761 160" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="761.8897637795277" height="160"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-160)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="0" y="117" style="font-family: Helvetica; font-size: 9px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,234) scale(1,-1)">Parole / concepts</text>
+			<path d="M 126,120 L 739.889764,120 Z" style="stroke: rgb(72%,79%,83%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<text x="0" y="81" style="font-family: Helvetica; font-size: 9px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,162) scale(1,-1)">Clic palette</text>
+			<path d="M 126,84 L 739.889764,84 Z" style="stroke: rgb(72%,79%,83%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<text x="0" y="45" style="font-family: Helvetica; font-size: 9px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,90) scale(1,-1)">Fusion / effet</text>
+			<path d="M 126,48 L 739.889764,48 Z" style="stroke: rgb(72%,79%,83%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<text x="120.664" y="149" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,298) scale(1,-1)">0 s</text>
+			<text x="222.97896062992126" y="149" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,298) scale(1,-1)">5 s</text>
+			<text x="323.06992125984254" y="149" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,298) scale(1,-1)">10 s</text>
+			<text x="425.38488188976385" y="149" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,298) scale(1,-1)">15 s</text>
+			<text x="527.6998425196851" y="149" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,298) scale(1,-1)">20 s</text>
+			<text x="630.0148031496065" y="149" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,298) scale(1,-1)">25 s</text>
+			<text x="732.3297637795278" y="149" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,298) scale(1,-1)">30 s</text>
+			<rect x="123.0" y="115" width="6.0" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="81.77199999999999" y="129" style="font-family: Helvetica; font-size: 8px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,258) scale(1,-1)">CREATE CIRCLE HERE</text>
+			<rect x="227.3612598425197" y="43" width="6.0" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="195.0132598425197" y="57" style="font-family: Helvetica; font-size: 8px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,114) scale(1,-1)">Désignation expirée</text>
+			<rect x="266.2409448818898" y="79" width="6.0" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="252.57294488188978" y="93" style="font-family: Helvetica; font-size: 8px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,186) scale(1,-1)">Clic tardif</text>
+			<rect x="736.8897637795277" y="43" width="6.0" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="730.9977637795276" y="57" style="font-family: Helvetica; font-size: 8px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,114) scale(1,-1)">IDLE</text>
+		</g>
+	</g>
+</svg>

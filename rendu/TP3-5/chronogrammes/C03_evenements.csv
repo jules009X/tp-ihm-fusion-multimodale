@@ -1,0 +1,8 @@
+﻿repère,canal,temps_relatif_s,description
+1,Souris / trace,0.000,Premier clic sur le losange O1. Trois clics source figurent dans cet essai.
+2,Voix,0.926,Fin de parole estimée : « Déplacer cet objet ici ».
+3,Souris / trace,2.784,"Dernier clic de destination en (379, 102). Six clics de destination sont enregistrés."
+4,Ivy,3.000,sra5 Parsed='MOVE THIS_OBJECT HERE' Confidence=NA
+5,Fusion,3.253,Fusion Move Request=R3 Object=O1 X=379 Y=102 ; une seule requête.
+6,Palette,3.266,"Le centre du losange O1 rejoint (379, 102). Le triangle bleu reste à sa place."
+7,Retour vocal,3.446,Début du retour vocal : « Objet déplacé ».

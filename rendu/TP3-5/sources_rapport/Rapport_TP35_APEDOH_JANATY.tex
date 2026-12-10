@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx,geometry,enumitem,array,booktabs,tabularx,hyperref,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\geometry{margin=2.5cm}
+\hypersetup{hidelinks,pdftitle={TP IHM 3-5 : Fusion multimodale},pdfauthor={APEDOH Senam Amenyo Jules et Samy Janaty}}
+\date{}
+\setlist[itemize]{noitemsep,topsep=3pt,leftmargin=*}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\newcommand{\smallcap}[1]{\par\vspace{3pt}{\footnotesize\itshape #1}\par}
+\newcommand{\boxclass}[5]{\node[draw,rectangle,anchor=north west,text width=#3,inner sep=5pt,align=left,font=\scriptsize] (#1) at #2 {\centering\textbf{#4}\par\smallskip\hrule\smallskip\raggedright #5};}
+\begin{document}
+\begin{center}
+{\LARGE Projet IHM : Fusion multimodale\par}
+\vspace{4pt}
+{\large Rapport des TP 3-5\par}
+\vspace{12pt}
+APEDOH Senam Amenyo Jules\\Samy Janaty
+\end{center}
+\begin{abstract}
+Nous avons développé une palette qui combine la parole, le geste dessiné et le pointage pour créer et déplacer des formes. Le moteur Fusion rassemble les informations reçues sur Ivy, vérifie que la commande est complète, puis demande son exécution à Palette. Une fenêtre unique regroupe les interactions et un guide de découverte. Ce rapport présente la conception, les échanges temporels et les résultats des essais réalisés sur Mac.
+\end{abstract}
+\section{Objectif et organisation}
+L'application gère quatre formes : carré/rectangle, cercle, triangle et losange, avec les couleurs rouge, vert et bleu. La suppression ciblée et la copie de couleur complètent la création et le déplacement.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Modalité & Information apportée\\\midrule
+Parole & Action, forme, couleur ou désignation (\og ici\fg{}, \og cet objet\fg{}).\\
+Geste & Forme reconnue, ou action de déplacement par une flèche.\\
+Pointage & Position de création, objet source, destination ou couleur de référence.\\\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Architecture des agents}
+\begin{center}
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,align=center,minimum height=0.85cm,text width=3.6cm}]
+\node[box] (s) at (0,1.7) {SpeechLab + IvyBridge\\Parole et concepts};
+\node[box] (g) at (4.2,1.7) {GestureEngine\\Reconnaissance \$1 / \$N};
+\node[box] (p) at (8.4,1.7) {UnifiedApp / Palette\\Fenêtre et pointages};
+\node[draw,minimum width=12.1cm,minimum height=.55cm] (b) at (4.2,.45) {Ivy : \texttt{239.255.0.1:2010}};
+\node[box] (f) at (2.1,-.8) {Fusion\\Commande et contrôleur};
+\node[box] (t) at (6.3,-.8) {TTSAgent\\Retour vocal};
+\foreach \n in {s,g,p,f,t} \draw (\n) -- (\n |- b.center);
+\end{tikzpicture}
+\smallcap{Figure 1. Agents logiques. GestureEngine est embarqué dans la fenêtre ; les autres agents utiles s'exécutent en arrière-plan.}
+\end{center}
+SpeechLab utilise Faster-Whisper et une grammaire de concepts. Les messages vocaux gardent le format \texttt{sra5 Parsed=...}, avec \texttt{Confidence=NA} et un filtre de qualité. Le retour vocal passe par \texttt{TTSAgent}, qui utilise \texttt{say} sur Mac et les messages \texttt{ppilot5 Say=...}.
+
+\newpage
+\section{Conception logicielle}
+\subsection{Données de fusion}
+\texttt{FusionCommand} conserve les informations acceptées et leur modalité d'origine. Les trois désignations séparent la source, la couleur de référence et la destination. Un pointage contient les objets présents sous le curseur ; son indicateur \texttt{used} évite de l'attribuer à deux rôles.
+\begin{center}
+\resizebox{.94\linewidth}{!}{%
+\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\boxclass{f}{(0,0)}{5.5cm}{Fusion}{\texttt{state : FSM}\\\texttt{command : FusionCommand}\\\texttt{pointings : ArrayList<Pointing>}\\\texttt{receive(), tick(), recalculate()}\\\texttt{executeCommand(), clearCommand()}}
+\boxclass{c}{(7.5,0)}{5.5cm}{FusionCommand}{\texttt{action, shape, colorName}\\\texttt{actionSource, shapeSource}\\\texttt{source, colorReference, destination}\\\texttt{selected : Hit ; x, y ; requestId}\\\texttt{lastActivity : long}\\\texttt{ready(), modalityCount(), missing()}}
+\boxclass{p}{(0,-3.3)}{5.5cm}{Pointing}{\texttt{x, y ; time ; used}\\\texttt{hits : ArrayList<Hit>}}
+\boxclass{d}{(7.5,-3.3)}{5.5cm}{Designation}{\texttt{role, modality ; requested}\\\texttt{time, order ; point : Pointing}\\\texttt{request(), clear(), waiting()}}
+\boxclass{h}{(0,-5.7)}{5.5cm}{Hit}{\texttt{id, type, colorName}}
+\draw[{Diamond[length=6pt]}->] (f.east) -- node[above]{1} (c.west);
+\draw[->] (f.south) -- node[right]{0..*} (p.north);
+\draw[{Diamond[length=6pt]}->] (c.south) -- node[right]{3} (d.north);
+\draw[->] (d.west) -- node[above]{0..1 point} (p.east);
+\draw[{Diamond[length=6pt]}->] (p.south) -- node[right]{0..*} (h.north);
+\end{tikzpicture}}
+\smallcap{Figure 2. Classes principales du moteur. Le losange plein indique une composition ; la flèche indique une association.}
+\end{center}
+\subsection{Palette et reconnaissance}
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\small,n/.style={draw,align=center,minimum height=.8cm,text width=3.6cm},>=Stealth]
+\node[n] (u) at (0,0) {UnifiedApp};\node[n] (p) at (0,-1.7) {Palette};
+\node[n] (g) at (4.9,0) {GestureEngine};\node[n] (o) at (9.9,0) {\footnotesize OneDollarIvyMultimodal};
+\node[n] (f) at (4.9,-1.7) {Forme (abstraite)};
+\draw[-{Triangle[open,length=6pt]}] (u) -- (p);
+\draw[->] (u) -- node[above]{utilise} (g);
+\draw[-{Triangle[open,length=6pt]}] (g) -- (o);
+\draw[->] (p) -- (f);
+\node[font=\footnotesize] at (2.45,-2.55) {0..* formes};
+\end{tikzpicture}}
+\smallcap{Figure 3. Héritage (triangle creux) et associations de l'interface. Cercle, Rectangle, Triangle et Losange héritent de Forme.}
+\end{center}
+La fenêtre réutilise la géométrie de Palette et les reconnaisseurs Processing. Les classes des sketches sont représentées sans détailler les bibliothèques. Le dictionnaire gestuel et ses modèles personnels restent séparés de la commande de fusion.
+
+\newpage
+\section{Contrôleur de dialogue}
+\texttt{IDLE} attend une commande ; \texttt{COLLECTING} rassemble les informations ; \texttt{READY} indique que \texttt{ready()} est vraie ; \texttt{WAIT\_RESULT} attend Palette. Les attentes de forme, de couleur et de position sont des conditions de collecte, pas des états supplémentaires.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,s/.style={draw,rounded corners=3pt,minimum width=3.3cm,minimum height=.85cm}]
+\node[s] (i) at (0,0) {IDLE};\node[s] (c) at (8,0) {COLLECTING};
+\node[s] (w) at (0,-3) {WAIT\_RESULT};\node[s] (r) at (8,-3) {READY};
+\draw[->] (i) -- node[above]{apport incomplet} (c);
+\draw[->] (c) -- node[right,align=left]{conditions\\remplies} (r);
+\draw[->] (r) -- (w);
+\node[font=\small] at (4,-3.85) {250 ms ou Valider / envoyer};
+\draw[->] (w) -- node[left,align=right]{réponse ou\\délai de 5 s} (i);
+\draw[->] (i.south east) -- node[above,sloped]{apports déjà complets} (r.north west);
+\end{tikzpicture}
+\smallcap{Figure 4. Parcours principal. Les réévaluations, annulations et exceptions sont précisées ci-dessous.}
+\end{center}
+\subsection{Événements et transitions}
+\begin{center}\scriptsize\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}XXX@{}}\toprule
+Événement & IDLE & COLLECTING / READY & WAIT\_RESULT\\\midrule
+Apport vocal ou gestuel accepté & Évaluer & Compléter et réévaluer & Ignorer\\
+Pointage valide & Conserver le clic & Associer puis réévaluer & Ignorer\\
+Annuler & Réinitialiser & Retour à IDLE & Ignorer\\
+Valider & Sans effet & Envoyer si prête ; sinon préciser le manque & Ignorer\\
+Écoulement du temps & Purger les clics anciens & READY : envoyer après 250 ms ; collecte inactive : IDLE après 30 s & IDLE après 5 s sans réponse\\
+Résultat correspondant & Ignorer & Ignorer & Retour vocal puis IDLE\\\bottomrule
+\end{tabularx}
+\end{center}
+Réévaluer conduit à \texttt{READY} si la commande est prête, sinon à \texttt{COLLECTING}. Cela permet aussi de revenir de \texttt{READY} à \texttt{COLLECTING} après un nouvel apport. Une commande doit réunir au moins deux modalités utiles et toutes les désignations demandées. Le déplacement exige une source unique et une destination ; la suppression exige une source unique.
+
+Chaque requête possède un identifiant ; Palette mémorise son résultat pour éviter une seconde exécution. Une réponse avec un autre identifiant est ignorée.
+
+Une phrase signalée \texttt{AMBIGUOUS} par SpeechAgent réinitialise Fusion. Une ambiguïté sur l'objet pointé conserve au contraire la collecte. Les messages \texttt{Palette Guide} réinitialisent aussi la commande, sauf avec \texttt{KeepCommand=1}. Ces deux traitements précèdent le blocage de \texttt{WAIT\_RESULT}. Un changement d'action efface l'ancienne commande avant de traiter la nouvelle ; répéter la même action la conserve.
+
+Une désignation sans clic expire après plus de 5 s et doit être renouvelée. Dans le guide, les délais d'association et d'inactivité sont de 120 s. Une réinitialisation ne supprime pas les objets du tableau et ne retire pas une opération déjà envoyée.
+
+\newpage
+\section{Chronogrammes des essais enregistrés}
+\begingroup\small\setlength{\parskip}{2pt}
+Ces trois chronogrammes proviennent des essais humains sur Mac. Les points numérotés indiquent des événements ; les barres représentent des intervalles enregistrés. Le temps est relatif au premier événement. Seule la fin de parole est estimée ; son début n'est pas mesuré.
+
+\vspace{5pt}\textbf{4.1 Situation 1 : voix et pointage}\par
+\includegraphics[width=\linewidth]{figures/chrono1.pdf}
+\smallcap{1 : fin de parole ; 2 : clic ; 3 : concepts ; 4 : requête ; 5 : affichage ; 6 : retour vocal.}
+Le clic (109,109) précède \texttt{CREATE DIAMOND GREEN HERE}. Le message vocal est émis à 2,200 s, puis la requête à 2,455 s. Un seul losange vert apparaît.
+
+\vspace{5pt}\textbf{4.2 Situation 2 : voix et geste}\par
+\includegraphics[width=\linewidth]{figures/chrono2.pdf}
+\smallcap{1 : début du tracé ; 2 : fin de parole ; 3 : relâchement ; 4 : concepts ; 5 : Entrée ; 6 : requête ; 7 : affichage ; 8 : retour.}
+La transcription \og Cré bleu\fg{} donne \texttt{CREATE BLUE}. Le triangle est reconnu en un trait à 0,91. Entrée termine le tracé ; la création suit sans \og Valider\fg{} vocal.
+
+\vspace{5pt}\textbf{4.3 Situation 3 : déplacement}\par
+\includegraphics[width=\linewidth]{figures/chrono3.pdf}
+\smallcap{1 : source ; 2 : fin de parole ; 3 : destination ; 4 : concepts ; 5 : requête ; 6 : déplacement ; 7 : retour.}
+Trois clics source et six clics destination conduisent à une seule requête. Le centre du même losange rejoint (379,102), sans déplacer le triangle bleu.
+\endgroup
+
+\newpage
+\section{Résultats des vérifications}
+\subsection{Essais humains sur Mac}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}p{4.2cm}X@{}}\toprule
+Essai & Résultat observé\\\midrule
+Voix + pointage & Un losange vert créé, sans confirmation supplémentaire.\\
+Voix + geste & Un triangle bleu créé ; score gestuel de 0,91.\\
+Déplacement & Même identifiant conservé ; centre au point demandé.\\
+Guide complet & Création, déplacement, annulation, copie de couleur et suppression réalisés ; scène initiale restaurée.\\
+Son et microphone & Retours \og Objet créé\fg{} et consignes entendus ; écoute reprise après synthèse.\\
+Fermeture et relance & Agents arrêtés, puis une seule palette et microphone réactivé.\\\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Tests programmés et diagnostic}
+Les 21 tests Python d'installation et de plateformes, ainsi que les 11 tests SpeechLab, sont réussis. Les contrôles Java ont aussi vérifié le dialogue, le guide, les coordonnées de déplacement, les clics répétés et les requêtes rejouées. Sur la session analysée, neuf requêtes ont chacune produit une émission et un effet visible.
+
+L'apprentissage, l'export et le rechargement ont été testés dans une copie temporaire. Les modèles personnels \texttt{lettre\_h} et \texttt{lettre\_n} ont été préservés. Les comparaisons programmées des modèles \$1 ne constituent pas une mesure de précision sur de nouveaux gestes humains.
+
+Un blocage Ivy a été reproduit avec Java 17 sur Mac. Le réglage de compatibilité des sockets UDP a rétabli les échanges ; les journaux ont ensuite confirmé l'écoute et la synthèse. L'audibilité a été confirmée séparément pendant les essais humains.
+\begin{center}
+\includegraphics[width=.55\linewidth]{figures/palette.png}
+\smallcap{Figure 5. Vue de la copie de couleur dans le guide : scène préparée pour le contrôle de l'interface, pas une nouvelle mesure au microphone.}
+\end{center}
+
+\newpage
+\section{Utilisation, limites et bilan}
+\subsection{Lancement et démonstration}
+Après extraction du projet, \texttt{lancer.command} ouvre la palette sur Mac. Les points d'entrée Windows et Linux sont \texttt{lancer.bat} et \texttt{lancer.sh}. Internet est nécessaire au premier lancement pour préparer les composants manquants. Les installations compatibles sont réutilisées.
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item Choisir \og Commencer directement\fg{}, activer le micro et attendre l'écoute active.
+\item Dire \og Crée un losange vert\fg{}, puis cliquer sur le tableau.
+\item Dire \og Créer bleu\fg{}, choisir Dessiner, tracer un triangle et appuyer sur Entrée.
+\item Revenir à Pointer ; dire \og Déplace cet objet ici\fg{}, puis cliquer sur l'objet et sa destination.
+\end{enumerate}
+La fenêtre affiche une consigne à la fois. Les commandes complètes s'exécutent automatiquement ; l'aide et les détails techniques restent repliés. Le guide impose l'ordre de ses exercices : l'étape Dessiner attend d'abord la commande \og Créer bleu\fg{}.
+\subsection{Limites}
+\begin{itemize}
+\item La validation humaine porte sur Mac. L'interface, le microphone et la synthèse natifs restent à tester sur Windows et Linux ; les contrôles de ces plateformes ont été simulés sur Mac.
+\item La parole peut être mal transcrite ou refusée. Une phrase courte, séparée des commentaires de démonstration, réduit les ambiguïtés. Les concepts sont filtrés ; la valeur vocale \texttt{Confidence=NA} n'exprime aucune probabilité de réussite.
+\item Les gestes sont limités à quatre traits. Le score de ressemblance n'est pas une précision globale du système.
+\item Le tableau n'est pas sauvegardé automatiquement entre les lancements. Les modèles gestuels sauvegardés avec E sont persistants.
+\item Une forme peut dépasser au bord du tableau alors que son centre rejoint exactement le clic. Après expiration de l'attente de Palette, le résultat est inconnu et aucune requête n'est retransmise automatiquement.
+\end{itemize}
+\subsection{Bilan}
+Le moteur associe des informations complémentaires et attend les éléments manquants avant d'agir. Les essais enregistrés montrent la création par voix et pointage, la création par voix et geste, puis le déplacement du même objet. Les tests programmés complètent ces observations pour les cas limites ; ils ne remplacent pas les essais matériels sur les autres systèmes.
+\subsection*{Références}
+{\small
+\begin{itemize}
+\item \href{https://github.com/jules009X/tp-ihm-fusion-multimodale}{Code source : jules009X/tp-ihm-fusion-multimodale}, version \texttt{96a171a}.
+\item \href{https://github.com/truillet/upssitech/blob/master/SRI/5A/IHM/TP/lab3-5_fusion.md}{P. Truillet, Conception d'un moteur de fusion multimodale, TP 3-5}.
+\item \href{https://github.com/truillet/OneDollarIvy}{P. Truillet, OneDollarIvy} ; code de Palette et ressources du cours. Les crédits d'origine sont conservés dans les sources.
+\end{itemize}}
+{\small\textit{Une assistance IA a été utilisée pour le développement, les vérifications techniques et la mise en forme du rapport.}}
+\end{document}

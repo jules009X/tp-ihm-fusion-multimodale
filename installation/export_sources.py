@@ -8,7 +8,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = ['installation', 'multimodal', 'Palette', 'Fusion', 'OneDollarIvy',
-           'OneDollarIvyMultimodal', 'VocalSimulator', 'SpeechLab', 'SpeechAgent', 'TTSAgent']
+           'OneDollarIvyMultimodal', 'VocalSimulator', 'SpeechLab', 'SpeechAgent', 'TTSAgent',
+           'TP6', 'rendu']
 EXCLUDE = {'.git', '.venv', '.python', '.uv-cache', '__pycache__', 'models',
            'captures', 'traces', '.runtime'}
 
@@ -29,9 +30,13 @@ def export(destination):
             data = path.read_bytes()
             if path.suffix in {'.md', '.txt'}:
                 # La documentation publique utilise des chemins d'exemple.
-                text = data.decode('utf-8')
-                text = text.replace(str(ROOT), '/chemin/vers/TP_IHM')
-                data = text.encode('utf-8')
+                try:
+                    text = data.decode('utf-8')
+                except UnicodeDecodeError:
+                    text = None  # Documentation originale ppilot5 en Windows-1252.
+                if text is not None:
+                    text = text.replace(str(ROOT), '/chemin/vers/TP_IHM')
+                    data = text.encode('utf-8')
             if name == 'README.md':
                 # L'ancien projet Python reste intact dans le dossier de travail.
                 text = data.decode('utf-8').split('\n---\n', 1)[0]

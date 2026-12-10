@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1900" viewBox="0 0 1600 1900">
+<rect width="1600" height="1900" fill="#f4f7fb"/>
+<rect x="0" y="0" width="1600" height="180" rx="0" fill="#163653" stroke="#163653" stroke-width="2"/>
+<text x="60" y="60.97" fill="white" font-family="Arial, sans-serif" font-size="37" font-weight="700">FUSION — MACHINE À ÉTATS</text>
+<text x="60" y="110.49000000000001" fill="#dceaf7" font-family="Arial, sans-serif" font-size="29" font-weight="400">Schéma 2 · Cas particuliers et transitions complémentaires</text>
+<text x="60" y="151.63" fill="#dceaf7" font-family="Arial, sans-serif" font-size="23" font-weight="400">À lire avec le schéma principal : attente → collecte → commande prête → résultat.</text>
+<rect x="44" y="210" width="1512" height="448" rx="18" fill="white" stroke="#d8e1eb" stroke-width="2"/>
+<rect x="70" y="232" width="48" height="48" rx="10" fill="#163653" stroke="#163653" stroke-width="2"/>
+<text x="86.5" y="264.87" fill="white" font-family="Arial, sans-serif" font-size="27" font-weight="700">1</text>
+<text x="136" y="262.11" fill="#163653" font-family="Arial, sans-serif" font-size="31" font-weight="700">Réinitialisations prioritaires</text>
+<text x="136" y="300.63" fill="#526579" font-family="Arial, sans-serif" font-size="23" font-weight="400">Ces événements sont traités même pendant WAIT_RESULT.</text>
+<rect x="82" y="330" width="290" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="198.5" y="367.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">IDLE</text>
+<polyline points="372,359 428,359" fill="none" stroke="#526579" stroke-width="3"/>
+<rect x="82" y="400" width="290" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="146.5" y="437.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">COLLECTING</text>
+<polyline points="372,429 428,429" fill="none" stroke="#526579" stroke-width="3"/>
+<rect x="82" y="470" width="290" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="183.0" y="507.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">READY</text>
+<polyline points="372,499 428,499" fill="none" stroke="#526579" stroke-width="3"/>
+<rect x="82" y="540" width="290" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="138.0234375" y="577.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">WAIT_RESULT</text>
+<polyline points="372,569 428,569" fill="none" stroke="#526579" stroke-width="3"/>
+<polyline points="428,359 428,569" fill="none" stroke="#526579" stroke-width="3"/>
+<polyline points="428,450 485,450" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="485,450 472.39374056706254,456.08951747755725 472.39374056706254,443.91048252244275" fill="#526579"/>
+<rect x="485" y="352" width="670" height="190" rx="14" fill="#eef3f8" stroke="#d8e1eb" stroke-width="2"/>
+<text x="613.0078125" y="395.25" fill="#25394e" font-family="Arial, sans-serif" font-size="25" font-weight="400">Phrase rejetée comme AMBIGUOUS</text>
+<text x="722.5" y="437.25" fill="#25394e" font-family="Arial, sans-serif" font-size="25" font-weight="400">par SpeechAgent</text>
+<text x="559.0" y="479.25" fill="#25394e" font-family="Arial, sans-serif" font-size="25" font-weight="400">OU Palette Guide=… avec KeepCommand ≠ 1</text>
+<polyline points="1155,450 1230,450" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="1230,450 1217.3937405670624,456.08951747755725 1217.3937405670624,443.91048252244275" fill="#526579"/>
+<rect x="1230" y="421" width="240" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="1321.5" y="458.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">IDLE</text>
+<text x="136" y="632.44" fill="#25394e" font-family="Arial, sans-serif" font-size="24" font-weight="400">Effet : réinitialiser la commande et vider les pointages conservés.</text>
+<rect x="44" y="686" width="1512" height="414" rx="18" fill="white" stroke="#d8e1eb" stroke-width="2"/>
+<rect x="70" y="708" width="48" height="48" rx="10" fill="#163653" stroke="#163653" stroke-width="2"/>
+<text x="86.5" y="740.87" fill="white" font-family="Arial, sans-serif" font-size="27" font-weight="700">2</text>
+<text x="136" y="738.11" fill="#163653" font-family="Arial, sans-serif" font-size="31" font-weight="700">Une nouvelle action remplace l’ancienne</text>
+<text x="136" y="776.63" fill="#526579" font-family="Arial, sans-serif" font-size="23" font-weight="400">Cas traité avant l’envoi : COLLECTING ou READY. Exemple : CREATE devient MOVE.</text>
+<rect x="82" y="820" width="290" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="146.5" y="857.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">COLLECTING</text>
+<rect x="82" y="922" width="290" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="183.0" y="959.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">READY</text>
+<polyline points="372,849 425,849 425,900" fill="none" stroke="#526579" stroke-width="3"/>
+<polyline points="372,951 425,951 425,900" fill="none" stroke="#526579" stroke-width="3"/>
+<polyline points="425,900 485,900" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="485,900 472.39374056706254,906.0895174775573 472.39374056706254,893.9104825224427" fill="#526579"/>
+<rect x="485" y="812" width="640" height="173" rx="14" fill="#eef3f8" stroke="#d8e1eb" stroke-width="2"/>
+<text x="633.0" y="858.06" fill="#25394e" font-family="Arial, sans-serif" font-size="26" font-weight="400">Effacer l’ancienne commande,</text>
+<text x="656.0" y="900.06" fill="#25394e" font-family="Arial, sans-serif" font-size="26" font-weight="400">intégrer la nouvelle action,</text>
+<text x="627.5" y="942.06" fill="#25394e" font-family="Arial, sans-serif" font-size="26" font-weight="400">puis réévaluer les informations.</text>
+<polyline points="1125,900 1170,900 1170,839 1230,839" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="1230,839 1217.3937405670624,845.0895174775573 1217.3937405670624,832.9104825224427" fill="#526579"/>
+<polyline points="1170,900 1170,963 1230,963" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="1230,963 1217.3937405670624,969.0895174775573 1217.3937405670624,956.9104825224427" fill="#526579"/>
+<rect x="1230" y="810" width="270" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="1284.5" y="847.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">COLLECTING</text>
+<rect x="1230" y="934" width="270" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="1321.0" y="971.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">READY</text>
+<text x="1176" y="803.39" fill="#25394e" font-family="Arial, sans-serif" font-size="19" font-weight="400">incomplète</text>
+<text x="1194" y="1017.39" fill="#25394e" font-family="Arial, sans-serif" font-size="19" font-weight="400">prête</text>
+<text x="136" y="1055.63" fill="#25394e" font-family="Arial, sans-serif" font-size="23" font-weight="400">Le passage par IDLE est interne au traitement. Répéter la même action ne remet pas à zéro.</text>
+<rect x="44" y="1128" width="1512" height="300" rx="18" fill="white" stroke="#d8e1eb" stroke-width="2"/>
+<rect x="70" y="1150" width="48" height="48" rx="10" fill="#163653" stroke="#163653" stroke-width="2"/>
+<text x="86.5" y="1182.87" fill="white" font-family="Arial, sans-serif" font-size="27" font-weight="700">3</text>
+<text x="136" y="1180.11" fill="#163653" font-family="Arial, sans-serif" font-size="31" font-weight="700">Attente de Palette : commandes ordinaires ignorées</text>
+<text x="136" y="1218.63" fill="#526579" font-family="Arial, sans-serif" font-size="23" font-weight="400">Les deux exceptions du bloc 1 restent prioritaires.</text>
+<rect x="82" y="1280" width="290" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="138.0234375" y="1317.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">WAIT_RESULT</text>
+<polyline points="372,1309 485,1309" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="485,1309 472.39374056706254,1315.0895174775571 472.39374056706254,1302.9104825224429" fill="#526579"/>
+<rect x="485" y="1249" width="670" height="126" rx="14" fill="#eef3f8" stroke="#d8e1eb" stroke-width="2"/>
+<text x="550.5078125" y="1286.44" fill="#25394e" font-family="Arial, sans-serif" font-size="24" font-weight="400">Parole ordinaire (y compris « Annuler »), geste, clic</text>
+<text x="592.5" y="1319.44" fill="#25394e" font-family="Arial, sans-serif" font-size="24" font-weight="400">OU réponse Palette avec un autre Request</text>
+<text x="585.5" y="1352.44" fill="#25394e" font-family="Arial, sans-serif" font-size="24" font-weight="400">→ ignorer ; conserver l’état et la commande.</text>
+<polyline points="1155,1309 1230,1309" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="1230,1309 1217.3937405670624,1315.0895174775571 1217.3937405670624,1302.9104825224429" fill="#526579"/>
+<rect x="1230" y="1280" width="270" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="1276.0234375" y="1317.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">WAIT_RESULT</text>
+<rect x="44" y="1456" width="1512" height="300" rx="18" fill="white" stroke="#d8e1eb" stroke-width="2"/>
+<rect x="70" y="1478" width="48" height="48" rx="10" fill="#163653" stroke="#163653" stroke-width="2"/>
+<text x="86.5" y="1510.87" fill="white" font-family="Arial, sans-serif" font-size="27" font-weight="700">4</text>
+<text x="136" y="1508.11" fill="#163653" font-family="Arial, sans-serif" font-size="31" font-weight="700">Collecter une précision : aucun nouvel état</text>
+<text x="136" y="1546.63" fill="#526579" font-family="Arial, sans-serif" font-size="23" font-weight="400">Une ambiguïté sur un objet n’est pas un rejet vocal AMBIGUOUS.</text>
+<rect x="82" y="1608" width="290" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="146.5" y="1645.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">COLLECTING</text>
+<polyline points="372,1637 485,1637" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="485,1637 472.39374056706254,1643.0895174775571 472.39374056706254,1630.9104825224429" fill="#526579"/>
+<rect x="485" y="1577" width="670" height="128" rx="14" fill="#eef3f8" stroke="#d8e1eb" stroke-width="2"/>
+<text x="596.5" y="1612.63" fill="#25394e" font-family="Arial, sans-serif" font-size="23" font-weight="400">Plusieurs objets correspondent au pointage</text>
+<text x="584.5" y="1646.63" fill="#25394e" font-family="Arial, sans-serif" font-size="23" font-weight="400">OU une désignation sans clic a expiré (&gt; 5 s)*</text>
+<text x="530.0" y="1680.63" fill="#25394e" font-family="Arial, sans-serif" font-size="23" font-weight="400">→ demander une précision ou une nouvelle désignation.</text>
+<polyline points="1155,1637 1230,1637" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="1230,1637 1217.3937405670624,1643.0895174775571 1217.3937405670624,1630.9104825224429" fill="#526579"/>
+<rect x="1230" y="1608" width="270" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="1284.5" y="1645.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">COLLECTING</text>
+<text x="65" y="1798.63" fill="#25394e" font-family="Arial, sans-serif" font-size="23" font-weight="700">Bleu : états réels de la FSM. Gris : événements et opérations, pas de nouveaux états.</text>
+<text x="65" y="1834.82" fill="#25394e" font-family="Arial, sans-serif" font-size="22" font-weight="400">Un même nom répété désigne le même état. * Dans le guide : expiration après plus de 120 s.</text>
+<text x="65" y="1870.01" fill="#526579" font-family="Arial, sans-serif" font-size="21" font-weight="400">Sources : Fusion.pde, Voice.pde et Pointing.pde · Code local relu le 11/12/2026.</text>
+</svg>

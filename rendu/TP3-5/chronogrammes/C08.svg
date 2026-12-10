@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="761.8897637795277" height="112" preserveAspectRatio="xMinYMin meet" viewBox="0 0 761 112" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="761.8897637795277" height="112"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-112)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="0" y="79" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,158) scale(1,-1)">Parole / concepts</text>
+			<path d="M 126,82 L 747.889764,82 Z" style="stroke: rgb(72%,79%,83%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<text x="0" y="56" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,112) scale(1,-1)">Geste reconnu</text>
+			<path d="M 126,59 L 747.889764,59 Z" style="stroke: rgb(72%,79%,83%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<text x="0" y="33" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,66) scale(1,-1)">Clic palette</text>
+			<path d="M 126,36 L 747.889764,36 Z" style="stroke: rgb(72%,79%,83%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<text x="0" y="10" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,20) scale(1,-1)">Fusion / effet</text>
+			<path d="M 126,13 L 747.889764,13 Z" style="stroke: rgb(72%,79%,83%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<text x="122.8725" y="108" style="font-family: Helvetica; font-size: 7.5px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,216) scale(1,-1)">t0</text>
+			<text x="226.52079396325462" y="108" style="font-family: Helvetica; font-size: 7.5px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,216) scale(1,-1)">t1</text>
+			<text x="330.16908792650923" y="108" style="font-family: Helvetica; font-size: 7.5px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,216) scale(1,-1)">t2</text>
+			<text x="433.81738188976385" y="108" style="font-family: Helvetica; font-size: 7.5px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,216) scale(1,-1)">t3</text>
+			<text x="537.4656758530184" y="108" style="font-family: Helvetica; font-size: 7.5px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,216) scale(1,-1)">t4</text>
+			<text x="641.113969816273" y="108" style="font-family: Helvetica; font-size: 7.5px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,216) scale(1,-1)">t5</text>
+			<text x="744.7622637795276" y="108" style="font-family: Helvetica; font-size: 7.5px;fill: rgb(40%,46%,52%); stroke:none;" transform="translate(0,216) scale(1,-1)">t6</text>
+			<rect x="174.8241469816273" y="77" width="6.0" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="151.86169698162732" y="89" style="font-family: Helvetica; font-size: 7.3px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,178) scale(1,-1)">MOVE ... HERE</text>
+			<rect x="309.56692913385837" y="31" width="6.0" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="286.6008291338584" y="43" style="font-family: Helvetica; font-size: 7.3px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,86) scale(1,-1)">source ambiguë</text>
+			<rect x="433.94488188976385" y="31" width="6.0" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="419.2934818897638" y="43" style="font-family: Helvetica; font-size: 7.3px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,86) scale(1,-1)">destination</text>
+			<rect x="568.6876640419948" y="77" width="6.0" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="563.9825140419948" y="89" style="font-family: Helvetica; font-size: 7.3px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,178) scale(1,-1)">RED</text>
+			<rect x="703.4304461942259" y="8" width="6.0" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="687.1584461942258" y="20" style="font-family: Helvetica; font-size: 7.3px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,40) scale(1,-1)">Move rouge</text>
+		</g>
+	</g>
+</svg>

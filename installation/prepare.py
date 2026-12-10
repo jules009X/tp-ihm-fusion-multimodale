@@ -109,17 +109,18 @@ def unpack(archive, directory):
             source.extractall(directory, filter='data')
 
 
-def linux_dependencies():
+def linux_dependencies(microphone=True, native_voice=True):
     if not sys.platform.startswith('linux'): return
     if not os.environ.get('DISPLAY'):
         raise RuntimeError('Une session graphique X11 ou Wayland avec XWayland est necessaire (DISPLAY absent).')
-    libraries = ['portaudio', 'gomp', 'X11', 'Xrender', 'Xtst', 'Xi', 'fontconfig']
+    libraries = (['portaudio', 'gomp'] if microphone else []) + ['X11', 'Xrender', 'Xtst', 'Xi', 'fontconfig']
     missing = [name for name in libraries if not ctypes.util.find_library(name)]
-    if not shutil.which('espeak-ng'): missing.append('espeak-ng')
+    if native_voice and not shutil.which('espeak-ng'): missing.append('espeak-ng')
     if not missing: return
-    packages = ['espeak-ng', 'libportaudio2', 'libasound2-plugins', 'libgomp1',
-                'libx11-6', 'libxext6', 'libxi6', 'libxrender1', 'libxtst6',
+    packages = ['libx11-6', 'libxext6', 'libxi6', 'libxrender1', 'libxtst6',
                 'fontconfig', 'fonts-dejavu-core']
+    if native_voice: packages += ['espeak-ng', 'libasound2-plugins']
+    if microphone: packages += ['libportaudio2', 'libgomp1']
     if not shutil.which('apt-get'):
         raise RuntimeError('Bibliotheques Linux manquantes : ' + ', '.join(missing) +
                            '. Installer leurs equivalents avec le gestionnaire de paquets ; voir multimodal/LINUX.md.')
@@ -128,7 +129,7 @@ def linux_dependencies():
     run([*prefix, 'apt-get', 'update'])
     run([*prefix, 'apt-get', 'install', '-y', *packages])
     still_missing = [name for name in libraries if not ctypes.util.find_library(name)]
-    if still_missing or not shutil.which('espeak-ng'):
+    if still_missing or (native_voice and not shutil.which('espeak-ng')):
         raise RuntimeError('Composants Linux encore absents : ' + ', '.join(still_missing))
 
 
@@ -250,23 +251,28 @@ def processing_environment():
 
 def main():
     try:
+        tp6 = '--tp6' in sys.argv[1:]
+        if tp6 and os.name != 'nt' and not any(arg in sys.argv for arg in ('--build-only', '--external-voice', '--prepare-only')):
+            raise RuntimeError('Le TP6 utilise ppilot5 officiel (Windows/SAPI5). Sur Mac/Linux, compiler avec --build-only ou connecter un ppilot5 Windows avec --external-voice. La palette TP3-5 reste independante.')
         with installation_lock():
             target()
             # Ne pas installer pendant qu'une demonstration tourne deja.
             sys.path.insert(0, str(ROOT/'multimodal'))
             import lancer
-            if lancer.existing_agents():
+            if not tp6 and lancer.existing_agents():
                 raise RuntimeError('La palette est deja ouverte. Fermer sa fenetre avant de relancer.')
-            linux_dependencies()
-            windows_runtime()
-            python_dependencies()
+            linux_dependencies(microphone=not tp6, native_voice=not tp6)
+            if not tp6:
+                windows_runtime()
+                python_dependencies()
             processing_environment()
         arguments = sys.argv[1:]
         if '--prepare-only' in arguments:
             print('Preparation terminee. Aucun agent lance.', flush=True)
             return
         # Remplacer le processus garde les signaux et la fermeture du lanceur.
-        command = [sys.executable, '-u', str(ROOT/'multimodal/lancer.py'), *arguments]
+        if tp6: arguments.remove('--tp6')
+        command = [sys.executable, '-u', str(ROOT/('TP6/lancer.py' if tp6 else 'multimodal/lancer.py')), *arguments]
         if os.name == 'nt':
             raise SystemExit(subprocess.call(command))
         os.execv(sys.executable, command)

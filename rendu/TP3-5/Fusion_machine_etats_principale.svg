@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
+<rect width="1600" height="960" fill="#f4f7fb"/>
+<rect x="0" y="0" width="1600" height="170" rx="0" fill="#163653" stroke="#163653" stroke-width="2"/>
+<text x="60" y="61.97" fill="white" font-family="Arial, sans-serif" font-size="37" font-weight="700">FUSION — MACHINE À ÉTATS</text>
+<text x="60" y="116.49000000000001" fill="#dceaf7" font-family="Arial, sans-serif" font-size="29" font-weight="400">Schéma 1 · Parcours principal d’une commande</text>
+<rect x="44" y="205" width="1512" height="490" rx="18" fill="white" stroke="#d8e1eb" stroke-width="2"/>
+<rect x="150" y="260" width="300" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="271.5" y="297.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">IDLE</text>
+<rect x="1080" y="260" width="300" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="1149.5" y="297.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">COLLECTING</text>
+<rect x="1080" y="560" width="300" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="1186.0" y="597.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">READY</text>
+<rect x="150" y="560" width="300" height="58" rx="14" fill="#195c94" stroke="#195c94" stroke-width="2"/>
+<text x="211.0234375" y="597.25" fill="white" font-family="Arial, sans-serif" font-size="25" font-weight="700">WAIT_RESULT</text>
+<circle cx="85" cy="290" r="10" fill="#163653"/>
+<polyline points="96,290 150,290" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="150,290 137.39374056706254,296.08951747755725 137.39374056706254,283.91048252244275" fill="#526579"/>
+<polyline points="450,290 1080,290" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="1080,290 1067.3937405670624,296.08951747755725 1067.3937405670624,283.91048252244275" fill="#526579"/>
+<text x="669.0" y="269.06" fill="#25394e" font-family="Arial, sans-serif" font-size="26" font-weight="400">Apport incomplet</text>
+<polyline points="1230,318 1230,560" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="1230,560 1223.9104825224429,547.3937405670625 1236.0895174775571,547.3937405670625" fill="#526579"/>
+<text x="1260" y="429.44" fill="#25394e" font-family="Arial, sans-serif" font-size="24" font-weight="400">Conditions</text>
+<text x="1260" y="466.44" fill="#25394e" font-family="Arial, sans-serif" font-size="24" font-weight="400">remplies</text>
+<polyline points="1080,589 450,589" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="450,589 462.60625943293746,582.9104825224427 462.60625943293746,595.0895174775573" fill="#526579"/>
+<text x="511.015625" y="651.25" fill="#25394e" font-family="Arial, sans-serif" font-size="25" font-weight="400">250 ms sans apport utile ou Valider / envoyer</text>
+<polyline points="300,560 300,318" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="300,318 306.08951747755725,330.60625943293746 293.91048252244275,330.60625943293746" fill="#526579"/>
+<text x="90" y="429.44" fill="#25394e" font-family="Arial, sans-serif" font-size="24" font-weight="400">Résultat reçu</text>
+<text x="90" y="466.44" fill="#25394e" font-family="Arial, sans-serif" font-size="24" font-weight="400">ou délai de 5 s</text>
+<polyline points="450,318 1080,560" fill="none" stroke="#526579" stroke-width="3"/>
+<polygon points="1080,560 1066.0484879017358,561.1641778953345 1070.4156691342612,549.7950697280165" fill="#526579"/>
+<rect x="575" y="381" width="400" height="45" rx="0" fill="white" stroke="white" stroke-width="2"/>
+<text x="606.5" y="413.25" fill="#25394e" font-family="Arial, sans-serif" font-size="25" font-weight="400">Informations déjà complètes</text>
+<rect x="44" y="729" width="1512" height="151" rx="14" fill="white" stroke="#d8e1eb" stroke-width="2"/>
+<text x="75" y="771.44" fill="#25394e" font-family="Arial, sans-serif" font-size="24" font-weight="400">Les réévaluations, annulations et exceptions sont précisées dans le schéma 2 et le rapport.</text>
+<text x="75" y="809.44" fill="#25394e" font-family="Arial, sans-serif" font-size="24" font-weight="400">Une réponse Palette termine la commande uniquement si son identifiant Request correspond.</text>
+<text x="75" y="847.44" fill="#25394e" font-family="Arial, sans-serif" font-size="24" font-weight="400">Après 5 s sans réponse : résultat inconnu et aucune retransmission automatique.</text>
+<text x="60" y="928.82" fill="#526579" font-family="Arial, sans-serif" font-size="22" font-weight="400">États et règles issus de Fusion/FSM.pde et Fusion/Fusion.pde.</text>
+</svg>

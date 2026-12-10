@@ -1,0 +1,7 @@
+﻿repère,canal,temps_relatif_s,description
+1,Voix,0.000,Fin de parole estimée. Le début et la durée de la phrase ne sont pas mesurés.
+2,Souris / trace,1.433,"Clic en (109, 109), conservé en attendant la commande vocale."
+3,Ivy,2.200,sra5 Parsed='CREATE DIAMOND GREEN HERE' Confidence=NA ; filtre vocal accepte.
+4,Fusion,2.455,Fusion Create Request=R1 Type=DIAMOND Color=GREEN X=109 Y=109
+5,Palette,2.465,Un losange vert apparaît ; Palette confirme la requête R1.
+6,Retour vocal,2.643,Début du retour vocal : « Objet créé ».

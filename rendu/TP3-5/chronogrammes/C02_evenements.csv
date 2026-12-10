@@ -1,0 +1,9 @@
+﻿repère,canal,temps_relatif_s,description
+1,Souris / trace,0.000,Appui souris : début du tracé du triangle.
+2,Voix,0.010,Fin de parole estimée ; transcription obtenue : « Cré bleu. ».
+3,Souris / trace,1.606,"Fin du tracé : un trait, 147 points. Aucun clic de pointage n’est émis."
+4,Ivy,2.080,sra5 Parsed='CREATE BLUE' Confidence=NA ; la forme manque encore.
+5,Souris / trace,2.568,"Entrée termine le tracé ; triangle reconnu à 0,91, en un trait."
+6,Fusion,2.835,Fusion Create Request=R2 Type=TRIANGLE Color=BLUE X=400 Y=300
+7,Palette,2.851,"Un triangle bleu apparaît à la position par défaut, sans confirmation vocale."
+8,Retour vocal,3.010,Début du retour vocal : « Objet créé ».

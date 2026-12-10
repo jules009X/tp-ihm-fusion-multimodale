@@ -1,5 +1,42 @@
 # TP IHM — fenêtre unique de fusion multimodale
 
+**APEDOH Senam Amenyo Jules et Samy Janaty**
+
+## Documents du rendu TP3–5
+
+| Document | Accès |
+| --- | --- |
+| Rapport : conception, diagrammes, tests et limites (6 pages) | [Ouvrir le rapport PDF](rendu/TP3-5/Rapport_TP35_APEDOH_JANATY.pdf) |
+| Chronogrammes : dix situations (7 pages) | [Ouvrir les chronogrammes PDF](rendu/TP3-5/Chronogrammes_TP_IHM_APEDOH_JANATY.pdf) |
+| Machine à états : parcours principal | [Image PNG](rendu/TP3-5/Fusion_machine_etats_principale.png) · [SVG](rendu/TP3-5/Fusion_machine_etats_principale.svg) |
+| Machine à états : cas particuliers | [Image PNG](rendu/TP3-5/Fusion_machine_etats_complement.png) · [SVG](rendu/TP3-5/Fusion_machine_etats_complement.svg) |
+| Figures des chronogrammes et événements relatifs | [SVG et CSV](rendu/TP3-5/chronogrammes/) |
+| Rapport modifiable | [Source LaTeX et figures](rendu/TP3-5/sources_rapport/) |
+
+Le rapport couvre les TP3–5. Les trois premiers chronogrammes proviennent
+d’essais humains sur Mac ; les autres sont des scénarios illustratifs.
+Les résultats humains, les tests programmés et les limites sont distingués.
+La vidéo de démonstration n’est pas encore déposée.
+
+## TP6 — Fission voix et braille
+
+Le [module TP6 et ses instructions](TP6/README.md) sont fournis séparément.
+Il comprend le lecteur Processing Java, le simulateur braille adapté du code
+fourni et le **ppilot5 v3.3 officiel** avec sa DLL et sa documentation.
+
+**État : prototype, compilation et contrôles du moteur avec réponses simulées
+réussis sur Mac ; lecture réelle avec ppilot5 non validée.** ppilot5 exige
+Windows/SAPI5. Le TP6 n’est donc pas présenté comme fonctionnant nativement
+avec la voix sur Mac ou Linux. Le rapport TP3–5 ne vaut pas validation du TP6.
+
+- Windows : ouvrir `TP6/lancer.bat` (préparation et lancement prévus, à tester).
+- Mac : `./TP6/lancer.command --build-only` pour compiler uniquement.
+- Linux : `sh TP6/lancer.sh --build-only` pour compiler uniquement (non testé sur Linux).
+- Un ppilot5 Windows externe peut être visé avec `--external-voice` ; cette
+  configuration réseau n’a pas été validée sur deux machines.
+
+Le lancement de la palette TP3–5 reste inchangé à la racine du dépôt.
+
 > Version actuelle : accueil et découverte guidée. Les commandes complètes
 > s’exécutent sans demander « Valider ». Aide et détails techniques sont repliables.
 > Voir [le mode découverte](multimodal/DECOUVERTE.md).
@@ -95,7 +132,8 @@ Le mode laboratoire seul reste accessible avec `./SpeechLab/lancer.command` (auc
 
 ## État du rendu
 
-Le code et les lanceurs sont disponibles. La vidéo, les PDF des chronogrammes et
-les diagrammes du rendu seront ajoutés après la validation Linux ; ils ne sont
-pas encore présents dans ce dépôt. Le TP6 reste un travail séparé.
+Le code, les lanceurs et les documents TP3–5 sont disponibles dans les liens en
+haut de cette page. La vidéo reste à ajouter. Les essais matériels Windows/Linux
+ne sont pas validés. Le TP6 est fourni comme prototype distinct, avec sa propre
+liste de vérifications restantes.
 
