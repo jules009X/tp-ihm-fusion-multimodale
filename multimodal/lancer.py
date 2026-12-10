@@ -132,6 +132,10 @@ def main():
         trace.close()
         lock.release()
     def spawn(name, command):
+        # Ivy 1.2.18 : le DatagramSocket NIO de Java 17 ne decouvre pas
+        # les autres agents sur certains reseaux macOS. Garder le protocole Ivy.
+        if sys.platform == "darwin" and Path(command[0]).name == "java":
+            command = [command[0], "-Djdk.net.usePlainDatagramSocketImpl=true", *command[1:]]
         log = open(work / (name + ".log"), "w", encoding="utf-8")
         logs.append(log)
         child = subprocess.Popen([str(x) for x in command], cwd=ROOT, stdout=subprocess.PIPE,

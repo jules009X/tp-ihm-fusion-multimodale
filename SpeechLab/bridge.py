@@ -2,6 +2,7 @@
 import subprocess
 import threading
 import math
+import sys
 
 
 def audio_message(concepts, result, np):
@@ -28,7 +29,9 @@ class Bridge:
     def __init__(self, java, classpath, events):
         self.ready = False
         self.events = events
-        self.process = subprocess.Popen([java, "-cp", classpath, "IvyBridge"],
+        # Meme compatibilite UDP Java 17 que les autres agents de la palette Mac.
+        network = ["-Djdk.net.usePlainDatagramSocketImpl=true"] if sys.platform == "darwin" else []
+        self.process = subprocess.Popen([java, *network, "-cp", classpath, "IvyBridge"],
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                         text=True, encoding="utf-8", bufsize=1)
         threading.Thread(target=self.read, daemon=True).start()
