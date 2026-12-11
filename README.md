@@ -2,6 +2,15 @@
 
 **APEDOH Senam Amenyo Jules et Samy Janaty**
 
+## Vidéo de démonstration
+
+**[▶ Regarder la démonstration des TP3–5 (7 min 08)](rendu/TP3-5/Demonstration_TP_IHM_3-5_APEDOH_JANATY.mp4)**
+
+Vidéo complète avec audio, au format MP4 (environ 5 Mo). Si la lecture ne démarre
+pas dans GitHub, utiliser **Download raw file** pour la regarder sur son ordinateur.
+Elle présente le guide, la création par voix et pointage, le geste, le déplacement,
+la copie de couleur, l’annulation et l’effacement.
+
 ## Documents du rendu TP3–5
 
 | Document | Accès |
@@ -16,7 +25,7 @@
 Le rapport couvre les TP3–5. Les trois premiers chronogrammes proviennent
 d’essais humains sur Mac ; les autres sont des scénarios illustratifs.
 Les résultats humains, les tests programmés et les limites sont distingués.
-La vidéo de démonstration n’est pas encore déposée.
+La vidéo de démonstration est accessible en haut de cette page.
 
 ## TP6 — Fission voix et braille
 
@@ -133,7 +142,7 @@ Le mode laboratoire seul reste accessible avec `./SpeechLab/lancer.command` (auc
 ## État du rendu
 
 Le code, les lanceurs et les documents TP3–5 sont disponibles dans les liens en
-haut de cette page. La vidéo reste à ajouter. Les essais matériels Windows/Linux
+haut de cette page. La vidéo de démonstration est également disponible. Les essais matériels Windows/Linux
 ne sont pas validés. Le TP6 est fourni comme prototype distinct, avec sa propre
 liste de vérifications restantes.
 
