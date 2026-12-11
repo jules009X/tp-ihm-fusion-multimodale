@@ -6,8 +6,11 @@
 
 **[▶ Regarder la démonstration des TP3–5 (7 min 08)](rendu/TP3-5/Demonstration_TP_IHM_3-5_APEDOH_JANATY.mp4)**
 
-Vidéo complète avec audio, au format MP4 (environ 5 Mo). Si la lecture ne démarre
-pas dans GitHub, utiliser **Download raw file** pour la regarder sur son ordinateur.
+[Télécharger directement la vidéo MP4](https://github.com/jules009X/tp-ihm-fusion-multimodale/raw/refs/heads/main/rendu/TP3-5/Demonstration_TP_IHM_3-5_APEDOH_JANATY.mp4)
+
+Vidéo complète avec audio, au format MP4 (environ 5 Mo). GitHub n’affiche pas
+le lecteur pour ce fichier : cliquer sur **View raw** ou sur le lien de téléchargement
+ci-dessus, puis ouvrir le MP4 sur son ordinateur.
 Elle présente le guide, la création par voix et pointage, le geste, le déplacement,
 la copie de couleur, l’annulation et l’effacement.
 
